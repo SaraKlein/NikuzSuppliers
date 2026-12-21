@@ -1117,6 +1117,7 @@
                         <label for="invoice-total">סכום כולל מע״מ (₪)</label>
                         <input id="invoice-total" name="invoiceTotal" type="number" min="0.01" step="0.01"
                             inputmode="decimal" required>
+                        <h6>יתרה לאחר הזמנה ${ formatOrderAmount(order.remainingAmount) - $('#invoice-total').val() }</h6>
                     </div>
                     <div class="invoice-field">
                         <label for="allocation-number">מספר הקצאה</label>
