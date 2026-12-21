@@ -117,6 +117,16 @@
             box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.12);
         }
 
+        #remaining-sum {
+            grid-column: 2;
+            color: #657784;
+            font-size: 14px;
+        }
+
+        #remaining-sum:empty {
+            display: none;
+        }
+
         .field-error {
             grid-column: 2;
             color: #c62828;
@@ -1009,6 +1019,7 @@
                         <strong id="success-invoice-date">—</strong>
                     </div>
                 </div>
+                <p class="upload-state-detail" id="success-balance"></p>
                 <p class="upload-state-detail" id="success-folder-path"></p>
                 <div class="upload-state-actions">
                     <button type="button" class="secondary-button" id="print-success">שמירת אישור</button>
@@ -1196,14 +1207,6 @@
         let ordersRequestId = 0;
         let previousInvoicesLoading = false;
 
-//         invoiceamountInput.addEventListener('change', updateremainingSum);
-//         function updateremainingSum(){
-//             console.log('updating remaining sum');
-//             const invoiceTotal = Number($('#invoice-total').val()) || 0;
-// const balance = Number(order.remainingAmount) - invoiceTotal;
-//             console.log(`Invoice Total: ${invoiceTotal}, Remaining Amount: ${order.remainingAmount}, Balance: ${balance}`);
-//             $('#remaining-sum').text(`יתרה לאחר חשבונית זו: ₪${balance.toFixed(2)}`);
-//         }
         
         uploadErrorDetailsButton.addEventListener('click', () => {
             const expanded = uploadErrorDetailsButton.getAttribute('aria-expanded') === 'true';
@@ -1228,6 +1231,25 @@
         function formatOrderAmount(amount) {
             return Number.isFinite(amount) ? formatCurrency.format(amount) : '—';
         }
+
+        function getBalanceAfterInvoice() {
+            const order = purchaseOrders.get(purchaseOrderSelect.value);
+            const amount = Number(invoiceTotalInput.value);
+            if (!order || !Number.isFinite(order.remainingAmount) || !(amount > 0)) {
+                return null;
+            }
+            const sign = documentTypeSelect.value === 'credit-invoice' ? 1 : -1;
+            return Math.round((order.remainingAmount + sign * amount) * 100) / 100;
+        }
+
+        function renderBalanceAfterInvoice() {
+            const balance = getBalanceAfterInvoice();
+            document.getElementById('remaining-sum').textContent = balance === null
+                ? ''
+                : `יתרה לאחר חשבונית זו: ${formatOrderAmount(balance)}`;
+        }
+
+        documentTypeSelect.addEventListener('change', renderBalanceAfterInvoice);
 
         function closePurchaseOrderMenu() {
             purchaseOrderMenu.hidden = true;
@@ -1509,6 +1531,10 @@
         }
 
         function updateUploadApprovalMessage() {
+            const balance = getBalanceAfterInvoice();
+            document.getElementById('success-balance').textContent = balance === null
+                ? ''
+                : `יתרה להזמנה לאחר חשבונית זו: ${formatOrderAmount(balance)}`;
             const selectedOrder = purchaseOrders.get(purchaseOrderSelect.value);
             document.getElementById('success-initiator').textContent =
                 selectedOrder?.initiatorName || 'יוצר ההזמנה';
@@ -1779,6 +1805,7 @@
         }
 
         function updateInvoiceAmountLimit() {
+            renderBalanceAfterInvoice();
             const order = purchaseOrders.get(purchaseOrderSelect.value);
             const amount = Number(invoiceTotalInput.value);
             const message = order
