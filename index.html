@@ -1196,14 +1196,14 @@
         let ordersRequestId = 0;
         let previousInvoicesLoading = false;
 
-        invoiceamountInput.addEventListener('change', updateremainingSum);
-        function updateremainingSum(){
-            console.log('updating remaining sum');
-            const invoiceTotal = Number($('#invoice-total').val()) || 0;
-const balance = Number(order.remainingAmount) - invoiceTotal;
-            console.log(`Invoice Total: ${invoiceTotal}, Remaining Amount: ${order.remainingAmount}, Balance: ${balance}`);
-            $('#remaining-sum').text(`יתרה לאחר חשבונית זו: ₪${balance.toFixed(2)}`);
-        }
+//         invoiceamountInput.addEventListener('change', updateremainingSum);
+//         function updateremainingSum(){
+//             console.log('updating remaining sum');
+//             const invoiceTotal = Number($('#invoice-total').val()) || 0;
+// const balance = Number(order.remainingAmount) - invoiceTotal;
+//             console.log(`Invoice Total: ${invoiceTotal}, Remaining Amount: ${order.remainingAmount}, Balance: ${balance}`);
+//             $('#remaining-sum').text(`יתרה לאחר חשבונית זו: ₪${balance.toFixed(2)}`);
+//         }
         
         uploadErrorDetailsButton.addEventListener('click', () => {
             const expanded = uploadErrorDetailsButton.getAttribute('aria-expanded') === 'true';
@@ -1217,7 +1217,7 @@ const balance = Number(order.remainingAmount) - invoiceTotal;
         const creditInvoiceField = document.getElementById('credit-invoice-field');
         const creditInvoiceSelect = document.getElementById('credit-invoice-number');
         const documentTypeSelect = invoiceForm.elements.documentType;
-        const invoiceAmountInput = invoiceForm.elements.invoiceTotal;
+        //const invoiceAmountInput = invoiceForm.elements.invoiceTotal;
         let supplierInvoiceNumbers = [];
         const invoiceTotalInput = invoiceForm.elements.invoiceTotal;
         const formatCurrency = new Intl.NumberFormat('he-IL', {
